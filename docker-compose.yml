@@ -5,6 +5,8 @@ services:
   # Frontend Service (if applicable)
   # ====================
   frontend:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 4g
     build:
       context: ./src/frontend
       dockerfile: Dockerfile.dev
@@ -31,6 +33,8 @@ services:
   # Backend Service (Node.js)
   # ====================
   backend:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 2g
     build:
       context: ./src/backend
       dockerfile: Dockerfile.dev
@@ -64,6 +68,8 @@ services:
   # Backend Service (Python/FastAPI alternative)
   # ====================
   backend-python:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 2g
     profiles: ["python"]
     build:
       context: ./src/backend-python
@@ -96,6 +102,8 @@ services:
   # PostgreSQL Database
   # ====================
   postgres:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 1g
     image: postgres:15-alpine
     container_name: ${APP_NAME:-project}_postgres
     ports:
@@ -121,6 +129,8 @@ services:
   # Redis Cache
   # ====================
   redis:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 256m
     image: redis:7-alpine
     container_name: ${APP_NAME:-project}_redis
     ports:
@@ -141,6 +151,8 @@ services:
   # MongoDB (Alternative/Additional Database)
   # ====================
   mongodb:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 2g
     profiles: ["mongo"]
     image: mongo:6
     container_name: ${APP_NAME:-project}_mongodb
@@ -161,6 +173,8 @@ services:
   # Nginx Reverse Proxy
   # ====================
   nginx:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 128m
     profiles: ["production"]
     image: nginx:alpine
     container_name: ${APP_NAME:-project}_nginx
@@ -183,6 +197,8 @@ services:
   # Adminer (Database GUI)
   # ====================
   adminer:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 256m
     profiles: ["tools"]
     image: adminer:latest
     container_name: ${APP_NAME:-project}_adminer
@@ -201,6 +217,8 @@ services:
   # Mailhog (Email Testing)
   # ====================
   mailhog:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 128m
     profiles: ["tools"]
     image: mailhog/mailhog:latest
     container_name: ${APP_NAME:-project}_mailhog
@@ -215,6 +233,8 @@ services:
   # MinIO (S3-compatible Storage)
   # ====================
   minio:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 1g
     profiles: ["storage"]
     image: minio/minio:latest
     container_name: ${APP_NAME:-project}_minio
@@ -235,6 +255,8 @@ services:
   # Elasticsearch (Search/Logging)
   # ====================
   elasticsearch:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 2g
     profiles: ["search"]
     image: docker.elastic.co/elasticsearch/elasticsearch:8.10.2
     container_name: ${APP_NAME:-project}_elasticsearch
@@ -254,6 +276,8 @@ services:
   # Kibana (Elasticsearch UI)
   # ====================
   kibana:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 2g
     profiles: ["search"]
     image: docker.elastic.co/kibana/kibana:8.10.2
     container_name: ${APP_NAME:-project}_kibana
